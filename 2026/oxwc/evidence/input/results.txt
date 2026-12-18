@@ -1,0 +1,22 @@
+[keyboard] Super+Return bound, real on_key_press registered
+  client-bound events: K(125,press) K(28,release) K(125,release)
+  PASS: bound Return press is consumed (not sent to client)
+  FAIL: bound Return release is also withheld (observed sent=1)
+  PASS: unbound modifier press/release both forwarded
+  PASS: control: unbound 'a' press+release forwarded
+[pointer] client-initiated move: press -> xdg request -> release
+  PASS: grab started (cursor_mode=1)
+  client-bound events: B(272,press)
+  PASS: grab ended on release
+  PASS: press reached client (it needs the serial to request the grab)
+  FAIL: matching release reaches client (observed sent=0)
+[pointer] client-initiated resize: press -> xdg request -> release
+  PASS: grab started (cursor_mode=2)
+  client-bound events: B(272,press)
+  PASS: grab ended on release
+  PASS: press reached client (it needs the serial to request the grab)
+  FAIL: matching release reaches client (observed sent=0)
+[pointer] control: compositor-initiated Super+drag (no toplevel hit -> press passes)
+  client-bound events: B(272,press) B(272,release)
+  PASS: control: ordinary click forwards press+release
+3 failure(s)

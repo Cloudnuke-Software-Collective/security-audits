@@ -1,0 +1,22 @@
+Initial state
+ok
+layout scrolling [S]
+output	HEADLESS-1	1	0	1	[S]
+dispatch view-tag 1
+ok
+ok
+layout scrolling [S]
+output	HEADLESS-1	2	0	1	[S]
+dispatch view-tag abc
+ok
+status=0
+ok
+layout scrolling [S]
+output	HEADLESS-1	1	0	1	[S]
+dispatch set-layout invalid
+error dispatch failed
+status=0
+dispatch set-layout tiling
+ok
+status=0
+layout tiling [T]

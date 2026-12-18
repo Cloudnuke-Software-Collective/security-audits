@@ -1,0 +1,17 @@
+Before switch
+ok
+layout tiling [T]
+output	HEADLESS-1	1	1	1	[T]	Alpha
+ok
+Empty tag
+ok
+layout scrolling [S]
+output	HEADLESS-1	2	1	1	[S]
+[07:07:33.416183] {Default Queue} wl_keyboard#21.enter(1, wl_surface#3, array[0])
+After a second app opens
+ok
+layout scrolling [S]
+output	HEADLESS-1	2	3	1	[S]	Beta
+Beta:[07:07:34.271990] {Default Queue} wl_keyboard#21.enter(3, wl_surface#3, array[0])
+Alpha:[07:07:33.416183] {Default Queue} wl_keyboard#21.enter(1, wl_surface#3, array[0])
+Alpha:[07:07:34.272011] {Default Queue} wl_keyboard#21.leave(3, wl_surface#3)

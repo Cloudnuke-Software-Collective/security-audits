@@ -1,0 +1,28 @@
+== test_output_reconnect
+before disconnect: t->output=monitor-A visible=1
+  ok   window visible on monitor before disconnect
+after disconnect: output_count=0 active=(nil) t->output=(nil)
+after reconnect (new ptr): active=monitor-B t->output=(nil) visible=0 focused=(nil)
+  FAIL toplevel reattached to an output after reconnect
+  FAIL toplevel visible after reconnect
+  FAIL toplevel belongs to reconnected monitor
+after reconnect (same ptr): t->output=(nil) visible=0
+  FAIL toplevel reattached after same-pointer reconnect
+BUG REPRODUCED (4 failing checks)
+exit=1
+== test_close_focus
+focus stack (oldest->newest): A2 B1 A1
+  ok   setup: A1 focused on A, A2 also on A
+after closing A1: A.focused=(null) last owl_window_focus=A1 A2.window->focused=0
+  FAIL monitor A state->focused falls back to A2
+  FAIL A2 receives keyboard focus (owl_window_focus)
+  FAIL get_focused() returns A2 (active output is A)
+BUG REPRODUCED (3 failing checks)
+exit=1
+== test_activation_dispatch
+REQUEST_RESIZE (control)   type=9 registered=1 dispatched=1
+  ok   REQUEST_RESIZE (control)
+ACTIVATE_REQUEST           type=10 registered=0 dispatched=0
+  FAIL ACTIVATE_REQUEST not registered/dispatched
+BUG REPRODUCED (1 failing checks)
+exit=1

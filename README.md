@@ -1,10 +1,16 @@
 # Security audits
 
-Cloudnuke Software Collective publishes completed reviews here after coordinating disclosure with maintainers.
+Cloudnuke Software Collective publishes its audit reports and supporting evidence here.
 
 ## Reports
 
-No reports have been published yet. Each entry will identify the project, the revision reviewed, the publication date, and any follow-up corrections.
+### [oxwc security audit](2026/oxwc/)
+
+18 December 2026 · [Revision 5b44fa7](https://github.com/tonybanters/oxwc/tree/5b44fa7aff28213b85b35ba06ddf2a39ed47b4a0)
+
+The review covers keyboard focus, window management, input handling and configuration in the oxwc Wayland compositor. We confirmed 11 findings and partially confirmed one.
+
+[Read the report](2026/oxwc/) · [PDF](2026/oxwc/oxwc-security-audit.pdf) · [Test records](2026/oxwc/evidence/)
 
 ## Corrections and contact
 
