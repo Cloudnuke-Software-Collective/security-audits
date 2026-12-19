@@ -1,0 +1,50 @@
+installing default config to /work/multi-update/.config/pkgit ...
+default config installed
++ cp -r /work/upstream /work/manual
++ git config --global --unset-all url.file:///work/upstream.insteadOf
++ git config --global url.file:///work/manual.insteadOf https://git.symlinx.net/pkgit
++ pkgit --install pkgit@v1
++ grep SUCCESS /tmp/log
+[pkgit] [SUCCESS] installed pkgit
++ pkgit --install pkgit
++ grep SUCCESS /tmp/log
+[pkgit] [SUCCESS] installed pkgit
++ ls /work/multi-update/.local/share/pkgit/pkgit
+HEAD
+v1
++ cmp /work/multi-update/.local/share/man/man1/pkgit.1 /work/manual/docs/pkgit.1
++ echo initial_match=0
+initial_match=0
++ cd /work/manual
++ echo 'Documentation revision two'
++ git add docs/pkgit.1
++ git -c user.name=review -c user.email=review@example.invalid commit -qm documentation
++ cd /work
++ pkgit --update pkgit
+[pkgit] [WARNING] cannot run bldit: cannot open bldit.lua: No such file or directory
+[pkgit] [WARNING] bldit.lua: 'package_version' is not a string.
+From file:///work/manual
+   1f78bdd..41a664c  master     -> origin/master
+[pkgit] [WARNING] pkgit is already installed. reinstalling...
+[pkgit] fetching pkgit
+Cloning into '/work/multi-update/.local/share/pkgit/pkgit/HEAD'...
+shell-init: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
+fatal: Unable to read current working directory: No such file or directory
+fatal: fetch-pack: invalid index-pack output
+[pkgit] [ERROR] git clone failed
+[pkgit] [ERROR] init.lua: 'targets' is not a table.
+[pkgit] [WARNING] init.lua: 'repositories.pkgit.quiet.on_update' function failed
++ echo status=0
+status=0
++ ls /work/multi-update/.local/share/pkgit/pkgit
++ pkgit --list
+pkgit
++ ls /work/multi-update/.local/bin
+pkgit
++ cmp /work/multi-update/.local/share/man/man1/pkgit.1 /work/manual/docs/pkgit.1
+cmp: EOF on '/work/multi-update/.local/share/man/man1/pkgit.1' after byte 4424, line 188
++ echo updated_match=1
+updated_match=1
++ git clone -q https://git.symlinx.net/pkgit /work/verify
++ tail -1 /work/verify/docs/pkgit.1
+Documentation revision two

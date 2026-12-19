@@ -1,0 +1,36 @@
++ cd /work
++ /work/driver --build /work/src
+[pkgit] [ERROR] init.lua: '/work/src' is not a table.
+[pkgit] [ERROR] '/work/src' is not a valid package
++ echo status=1
+status=1
++ HOME=/work/fresh
++ /work/driver --version
+[pkgit] [ERROR] cannot run configuration script: cannot open /work/fresh/.config/pkgit/init.lua: No such file or directory
+[pkgit] to generate a configuration file, head into the
+[pkgit] root directory of the pkgit source and run `make defconfig`
++ echo status=1
+status=1
++ cd /work/src
++ XDG_CONFIG_HOME=/work/settings
++ make defconfig
+installing default config to /work/home/.config/pkgit ...
+default config installed
++ XDG_CONFIG_HOME=/work/settings
++ /work/driver --version
+[pkgit] [ERROR] cannot run configuration script: cannot open /work/settings/pkgit/init.lua: No such file or directory
+[pkgit] to generate a configuration file, head into the
+[pkgit] root directory of the pkgit source and run `make defconfig`
++ echo status=1
+status=1
++ mkdir -p /etc/pkgit
++ cp config/init.lua /etc/pkgit/
++ HOME=/work/clean
++ /work/driver --version
+[pkgit] [ERROR] cannot run configuration script: cannot open /work/clean/.config/pkgit/init.lua: No such file or directory
+[pkgit] to generate a configuration file, head into the
+[pkgit] root directory of the pkgit source and run `make defconfig`
++ echo status=1
+status=1
++ /work/driver --version
+1.2.0

@@ -1,0 +1,39 @@
++ ./pkgit --version
+1.2.0
++ ./pkgit --install
+[pkgit] [ERROR] Not enough arguments! Try: pkgit --install [url/pkg]
++ echo status=0
+status=0
++ ./pkgit --versoin
++ echo status=0
+status=0
++ ./pkgit --search v
+1.2.0
++ echo status=0
+status=0
++ ./pkgit --search h
++ head -7
+      ,
+     / \
+_.--'   '--._
+`'--,   ,--'`  pkgit - package it!
+ _-  \ /  -_   1.2.0
+'-_   '   _-'
+   `'-.-'`
++ ./pkgit --help
++ tail -4
+modifier flags:
+  -q, --quiet                     # add a repo
+  -f, --force                     # build a package
++ ./pkgit --quiet --help
++ wc -l
+19
++ ./pkgit -h -q
++ wc -l
+24
++ make install 'PREFIX=~/.local'
+  INSTALL  /work/home/.local
++ ls /work/home/.local/bin
+pkgit
++ make test
+make: *** No rule to make target 'test'.  Stop.

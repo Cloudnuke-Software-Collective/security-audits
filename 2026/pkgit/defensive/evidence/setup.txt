@@ -1,0 +1,58 @@
+cc (GCC) 16.2.1 20261122
+2.1.1795877850
+  CC       obj/add_repo.o
+  CC       obj/build.o
+  CC       obj/check.o
+  CC       obj/debug.o
+  CC       obj/fetch.o
+  CC       obj/files.o
+  CC       obj/globs.o
+  CC       obj/help.o
+  CC       obj/is_updated.o
+  CC       obj/log.o
+  CC       obj/lua_globs.o
+  CC       obj/lua_vars.o
+  CC       obj/main.o
+  CC       obj/parse_args.o
+  CC       obj/pkg_create.o
+  CC       obj/pkg_exists.o
+  CC       obj/pkg_free.o
+  CC       obj/pkg_install.o
+  CC       obj/pkg_remove.o
+  CC       obj/pkg_update.o
+  CC       obj/search.o
+  CC       obj/str.o
+  LINK     pkgit
+installing default config to /work/home/.config/pkgit ...
+default config installed
+1.2.0
+1f78bdd baseline
+1f78bdd6280fb30c85bfcfc67549633611e6ec75	HEAD
+1f78bdd6280fb30c85bfcfc67549633611e6ec75	refs/heads/master
+1f78bdd6280fb30c85bfcfc67549633611e6ec75	refs/tags/v1
++ pkgit --install pkgit
+[pkgit] fetching pkgit
+Cloning into '/work/home/.local/share/pkgit/pkgit/HEAD'...
+[pkgit] fetched pkgit
+[pkgit] building pkgit
+[pkgit] [INFO] attempting init.lua: 'repositories.pkgit.build'
+[pkgit] [ERROR] init.lua: 'dependencies' is not a table.
+[pkgit] [ERROR] init.lua: 'targets' is not a table.
+[pkgit] [WARNING] failed init.lua: 'repositories.pkgit.build'
+[pkgit] [INFO] attempting bldit.lua
+[pkgit] [WARNING] cannot run bldit: cannot open bldit.lua: No such file or directory
+[pkgit] [WARNING] failed bldit.lua
+[pkgit] [INFO] attempting init.lua: 'build_systems'
+[pkgit] [ERROR] init.lua: 'dependencies' is not a table.
+[pkgit] built pkgit
+[pkgit] [INFO] attempting init.lua: 'repositories.pkgit.install'
+[pkgit] [ERROR] init.lua: 'targets' is not a table.
+[pkgit] [INFO] attempting bldit.lua: 'repositories.pkgit.install'
+[pkgit] [INFO] attempting init.lua: 'build_systems'
+[pkgit] [SUCCESS] installed pkgit
+[pkgit] [INFO] repo already exists, done
++ pkgit --list
+pkgit
++ ls -l /work/home/.local/bin
+total 88
+-rwxr-xr-x 1 reviewer 1000 86560 Dec 19 06:38 pkgit

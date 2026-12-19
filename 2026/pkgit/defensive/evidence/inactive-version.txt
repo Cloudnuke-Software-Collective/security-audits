@@ -1,0 +1,32 @@
+installing default config to /work/inactive-version/.config/pkgit ...
+default config installed
++ git config --global --unset-all url.file:///work/upstream.insteadOf
++ git config --global url.file:///work/manual.insteadOf https://git.symlinx.net/pkgit
++ pkgit --install pkgit@v1
++ grep SUCCESS /tmp/log
+[pkgit] [SUCCESS] installed pkgit
++ tail -1 /work/inactive-version/.local/share/man/man1/pkgit.1
+.IR git.symlinx.net/pkgit .)'
++ pkgit --install pkgit
++ grep SUCCESS /tmp/log
+[pkgit] [SUCCESS] installed pkgit
++ tail -1 /work/inactive-version/.local/share/man/man1/pkgit.1
+Documentation revision two
++ ls /work/inactive-version/.local/share/pkgit/pkgit
+HEAD
+v1
++ ls /work/inactive-version/.local/bin
+pkgit
++ pkgit --remove pkgit@v1
+[pkgit] [ERROR] init.lua: 'repositories' is not a table.
+[pkgit] [WARNING] cannot run bldit: cannot open bldit.lua: No such file or directory
+[pkgit] [SUCCESS] removed pkgit
++ echo status=0
+status=0
++ ls /work/inactive-version/.local/bin
++ ls /work/inactive-version/.local/share/man/man1
++ ls /work/inactive-version/.local/share/pkgit/pkgit
+HEAD
++ pkgit --install pkgit
+[pkgit] [INFO] pkgit is already installed.
++ ls /work/inactive-version/.local/bin

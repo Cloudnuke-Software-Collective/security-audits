@@ -1,0 +1,39 @@
+installing default config to /work/tag-check/.config/pkgit ...
+default config installed
++ git clone -q --no-local /work/release /work/tagonly
++ cd /work/tagonly
++ git switch -q -c stable 1.2.0
++ git tag -d v1 1.2.1
+Deleted tag 'v1' (was 1f78bdd)
+Deleted tag '1.2.1' (was 6162ee3)
++ git config --global --unset-all url.file:///work/upstream.insteadOf
++ git config --global url.file:///work/tagonly.insteadOf https://git.symlinx.net/pkgit
++ cd /work
++ pkgit --install pkgit
++ grep -E 'failed|SUCCESS' /tmp/initial
+[pkgit] [WARNING] failed init.lua: 'repositories.pkgit.build'
+[pkgit] [ERROR] git clone failed
+[pkgit] [ERROR] git clone failed
+[pkgit] [SUCCESS] installed pkgit
++ cd /work/tagonly
++ git merge --ff-only master
+Updating 3040b7f..6162ee3
+Fast-forward
+ README.md | 207 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 207 insertions(+)
+ create mode 100644 README.md
++ git tag 1.2.1
++ cd /work
++ git ls-remote https://git.symlinx.net/pkgit HEAD
+6162ee3b81877c1c831cdbee3982b906211b2c56	HEAD
+6162ee3b81877c1c831cdbee3982b906211b2c56	refs/remotes/origin/HEAD
++ git -C /work/tag-check/.local/share/pkgit/pkgit/HEAD tag
+1.2.0
++ GIT_TRACE=1
++ pkgit --update pkgit
+06:39:24.283582 git.c:506               trace: built-in: git tag
+[pkgit] [INFO] pkgit is already up to date.
++ echo update_status=0
+update_status=0
++ git -C /work/tag-check/.local/share/pkgit/pkgit/HEAD rev-parse HEAD
+3040b7fe5f663ecbee77f07ddd5cfa3c4f2e4744

@@ -1,0 +1,73 @@
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+installing default config to /work/home/.config/pkgit ...
+default config installed
++ ./pkgit --version
+_ [ commit  ]
++ ./pkgit --install
+[pkgit] [ERROR] Not enough arguments! Try: pkgit --install [url/pkg]
++ echo status=0
+status=0
++ ./pkgit --versoin
++ echo status=0
+status=0
++ ./pkgit --search v
+_ [ commit  ]
++ echo status=0
+status=0
++ ./pkgit --search h
++ head -7
+pkgit - package it!
+version _ [ commit  ]
+
+subcommand flags:
+  -a, --add       [url]           # add a repo
+  -b, --build     [path]          # build a package
+  -d, --declare                   # install all packages
++ ./pkgit --help
++ tail -4
+modifier flags:
+  -q, --quiet                     # print less info
+  -f, --force                     # make it happen, even if it shouldn't
++ ./pkgit --quiet --help
++ wc -l
+19
++ ./pkgit -h -q
++ wc -l
+24
++ make install 'PREFIX=~/.local'
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  INSTALL  /work/home/.local
++ ls /work/home/.local/bin
+pkgit
++ make test
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+make: *** No rule to make target 'test'.  Stop.

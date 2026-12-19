@@ -1,0 +1,51 @@
+installing default config to /work/home/.config/pkgit ...
+default config installed
++ ./pkgit --version
+26.11.24_indev [ commit bf508bc ]
++ ./pkgit --search v
+26.11.24_indev [ commit bf508bc ]
++ ./pkgit --search h
++ head -6
+pkgit - package it!
+version 26.11.24_indev [ commit bf508bc ]
+
+subcommand flags:
+  -a, --add       [url]           # add a repo
+  -b, --build     [path]          # build a package
++ ./pkgit --install
+[pkgit] [ERROR] Not enough arguments! Try: pkgit --install [url/pkg]
++ echo status=0
+status=0
++ ./pkgit --versoin
++ echo status=0
+status=0
++ ./pkgit --help
++ tail -17
+subcommand flags:
+  -a, --add       [url]           # add a repo
+  -b, --build     [path]          # build a package
+  -d, --declare                   # install all packages
+  -s, --search    [pkgs]          # find a package from your repos
+  -i, --install   [pkgs, urls]    # install a package/repo
+  -r, --remove    [pkgs]          # remove an installed package
+  -l, --list                      # list all installed packages
+  -u, --update                    # update all installed packages
+  -h, --help                      # display this help message
+  -v, --version                   # display version number
+  -c, --check                     # run package checks
+
+modifier flags:
+  -q, --quiet                     # print less info
+  -f, --force                     # make it happen, even if it shouldn't
++ make -n debug
+make: Nothing to be done for 'debug'.
++ touch include/bldit.h include/cli.h include/common.h include/files.h include/help.h include/log.h include/lua_state.h include/pkg.h include/state.h include/str.h include/vec.h
++ make -n
+make: Nothing to be done for 'default'.
++ make defconfig HOME=/usr/no-home
+installing default config to /usr/no-home/.config/pkgit ...
+mkdir: cannot create directory '/usr/no-home': Read-only file system
+cp: target '/usr/no-home/.config/pkgit/': No such file or directory
+default config installed
++ echo status=0
+status=0

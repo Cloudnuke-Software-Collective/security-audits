@@ -1,0 +1,46 @@
++ cp pkgit /work/driver
++ make clean
+  CLEAN
++ timeout 15 /work/driver --build
+[pkgit] [INFO] attempting init.lua: 'repositories.src.build'
+[pkgit] [ERROR] init.lua: 'src' is not a table.
+[pkgit] [WARNING] failed init.lua: 'repositories.src.build'
+[pkgit] [INFO] attempting bldit.lua
+[pkgit] fetching git
+Cloning into '/work/home/.local/share/pkgit/git/HEAD'...
+fatal: unable to access 'https://github.com/git/git/': Could not resolve host: github.com
+[pkgit] [ERROR] git clone failed
+[pkgit] fetching luajit.git
+Cloning into '/work/home/.local/share/pkgit/luajit.git/HEAD'...
+fatal: unable to access 'https://luajit.org/git/luajit.git/': Could not resolve host: luajit.org
+[pkgit] [ERROR] git clone failed
+[pkgit] [ERROR] bldit.lua: 'dependencies' is not a table.
++ echo status=0
+status=0
++ test -x ./pkgit
++ echo executable_check=0
+executable_check=0
++ make -j4
++ test -x ./pkgit
++ echo make_executable_check=0
+make_executable_check=0
++ make debug
+make: Nothing to be done for 'debug'.
++ readelf -d pkgit
++ grep libasan
++ echo asan_link_check=1
+asan_link_check=1
++ make clean
+  CLEAN
++ make -j4 debug
++ echo debug_status=0
+debug_status=0
++ tail -5 /tmp/debug
+  CC       obj/pkg_remove.o
+  CC       obj/pkg_update.o
+  CC       obj/search.o
+  CC       obj/str.o
+  LINK     pkgit
++ readelf -d pkgit
++ grep libasan
+ 0x0000000000000001 (NEEDED)             Shared library: [libasan.so.8]

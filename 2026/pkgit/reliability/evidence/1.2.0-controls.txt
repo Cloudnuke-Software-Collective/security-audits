@@ -1,0 +1,46 @@
++ ./pkgit --search
+pkgit
++ ./pkgit --quiet --search
+pkgit
++ ./pkgit --search --quiet
++ ./pkgit --search pkgit
+pkgit
++ ./pkgit -q -h
++ head -2
+pkgit - package it!
+1.1.3
++ ./pkgit -h -q
++ head -2
+      ,
+     / \
++ mkdir -p /work/empty
++ cd /work/empty
++ /work/src/pkgit --build
+[pkgit] attempting init.lua: 'repositories.empty.build'
+[pkgit] [WARN] init.lua: 'repositories.empty' is not a table.
+[pkgit] [WARN] failed init.lua: 'repositories.empty.build'
+[pkgit] attempting bldit.lua
+[pkgit] [WARN] cannot run bldit script: cannot open bldit.lua: No such file or directory
+[pkgit] [WARN] failed bldit.lua
+[pkgit] attempting init.lua: 'build_systems'
+[pkgit] [WARN] failed init.lua: 'build_systems'
+[pkgit] [ERROR] no usable build system was found
++ echo status=1
+status=1
++ cd /work/src
++ touch include/add_repo.h include/build.h include/cla_parse.h include/cmd_out.h include/copy_install.h include/create_pkg.h include/declare.h include/fetch_git.h include/fetch_pwd.h include/fetch_src.h include/files.h include/help.h include/install_pkg.h include/is_updated.h include/link_install.h include/list_pkgs.h include/lua_build.h include/lua_state.h include/name_from_url.h include/remove_pkg.h include/resolve_deps.h include/search.h include/set_install_directories.h include/setup_dirs.h include/setup_pkgit.h include/update_all.h include/update_pkg.h include/vars.h
++ make -n
++ head -3
+make: Nothing to be done for 'default'.
++ make -n debug
++ head -3
+make: Nothing to be done for 'debug'.
++ make -nB debug
++ grep -m1 fsanitize
++ make defconfig HOME=/usr/no-home
+installing default config to /usr/no-home/.config/pkgit ...
+mkdir: cannot create directory '/usr/no-home': Read-only file system
+cp: cannot create regular file '/usr/no-home/.config/pkgit/': No such file or directory
+default config installed
++ echo status=0
+status=0

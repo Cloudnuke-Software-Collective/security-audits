@@ -1,0 +1,64 @@
++zsh:1> git -C pkgit rev-parse HEAD
+c251d37c98efba534766e914f7392cc7a0470351
++zsh:1> diff -qr /tmp/rebuild/src /tmp/lifecycle/src '--exclude=obj' '--exclude=pkgit'
++zsh:1> echo 'No source differences between fresh archive and retained lifecycle tree'
+No source differences between fresh archive and retained lifecycle tree
++zsh:1> git -C /tmp/lifecycle/tag-check/.local/share/pkgit/pkgit/HEAD rev-parse HEAD
+3040b7fe5f663ecbee77f07ddd5cfa3c4f2e4744
++zsh:1> grep package_version /tmp/lifecycle/tag-check/.local/share/pkgit/pkgit/HEAD/bldit.lua
+package_version = "1.2.0"
++zsh:1> bwrap --unshare-all --unshare-net --die-with-parent --clearenv --setenv PATH /usr/bin:/bin --setenv HOME /work/home --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib /lib64 --dev /dev --proc /proc --tmpfs /tmp --dir /etc --ro-bind /etc/passwd /etc/passwd --bind /tmp/rebuild /work --chdir /work/src /bin/bash -exc 'id -u; cat /proc/net/dev; cc --version | head -1; pkg-config --modversion luajit; make -j4; make defconfig; make install PREFIX="$HOME/.local"; "$HOME/.local/bin/pkgit" --version; cmp pkgit "$HOME/.local/bin/pkgit"; cmp docs/pkgit.1 "$HOME/.local/share/man/man1/pkgit.1"; cmp config/init.lua "$HOME/.config/pkgit/init.lua"; echo "All three byte comparisons passed"; stat -c "%a %u %n" "$HOME/.local/bin/pkgit" "$HOME/.local/share/man/man1/pkgit.1" "$HOME/.config/pkgit/init.lua"'
++ id -u
+1000
++ cat /proc/net/dev
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
++ cc --version
++ head -1
+cc (GCC) 16.2.1 20261122
++ pkg-config --modversion luajit
+2.1.1795877850
++ make -j4
+  CC       obj/add_repo.o
+  CC       obj/build.o
+  CC       obj/check.o
+  CC       obj/debug.o
+  CC       obj/fetch.o
+  CC       obj/files.o
+  CC       obj/globs.o
+  CC       obj/help.o
+  CC       obj/is_updated.o
+  CC       obj/log.o
+  CC       obj/lua_globs.o
+  CC       obj/lua_vars.o
+  CC       obj/main.o
+  CC       obj/parse_args.o
+  CC       obj/pkg_create.o
+  CC       obj/pkg_exists.o
+  CC       obj/pkg_free.o
+  CC       obj/pkg_install.o
+  CC       obj/pkg_remove.o
+  CC       obj/pkg_update.o
+  CC       obj/search.o
+  CC       obj/str.o
+  LINK     pkgit
++ make defconfig
+installing default config to /work/home/.config/pkgit ...
+default config installed
++ make install PREFIX=/work/home/.local
+  INSTALL  /work/home/.local
++ /work/home/.local/bin/pkgit --version
+1.2.0
++ cmp pkgit /work/home/.local/bin/pkgit
++ cmp docs/pkgit.1 /work/home/.local/share/man/man1/pkgit.1
++ cmp config/init.lua /work/home/.config/pkgit/init.lua
++ echo 'All three byte comparisons passed'
+All three byte comparisons passed
++ stat -c '%a %u %n' /work/home/.local/bin/pkgit /work/home/.local/share/man/man1/pkgit.1 /work/home/.config/pkgit/init.lua
+755 1000 /work/home/.local/bin/pkgit
+644 1000 /work/home/.local/share/man/man1/pkgit.1
+644 1000 /work/home/.config/pkgit/init.lua
++zsh:1> sha256sum /tmp/rebuild/src/pkgit /tmp/lifecycle/src/pkgit
+d51377e1cca9bb982edd33ed267cf375028c8eb31fe3f642b940168f75b7d97c  /tmp/rebuild/src/pkgit
+d51377e1cca9bb982edd33ed267cf375028c8eb31fe3f642b940168f75b7d97c  /tmp/lifecycle/src/pkgit

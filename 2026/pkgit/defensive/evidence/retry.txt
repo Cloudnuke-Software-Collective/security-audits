@@ -1,0 +1,37 @@
+installing default config to /work/retry/.config/pkgit ...
+default config installed
++ CC=unavailable-compiler
++ pkgit --install pkgit
+[pkgit] fetching pkgit
+Cloning into '/work/retry/.local/share/pkgit/pkgit/HEAD'...
+[pkgit] fetched pkgit
+[pkgit] building pkgit
+[pkgit] [INFO] attempting init.lua: 'repositories.pkgit.build'
+[pkgit] [ERROR] init.lua: 'dependencies' is not a table.
+[pkgit] [ERROR] init.lua: 'targets' is not a table.
+[pkgit] [WARNING] failed init.lua: 'repositories.pkgit.build'
+[pkgit] [INFO] attempting bldit.lua
+[pkgit] [WARNING] cannot run bldit: cannot open bldit.lua: No such file or directory
+[pkgit] [WARNING] failed bldit.lua
+[pkgit] [INFO] attempting init.lua: 'build_systems'
+[pkgit] [ERROR] init.lua: 'dependencies' is not a table.
+[pkgit] [WARNING] init.lua: 'build' failed: 512
+PANIC: unprotected error in call to Lua API (invalid key to 'next')
++ echo status=1
+status=1
++ tail -4 /tmp/pkgit_build.log
+  CC       obj/add_repo.o
+make: unavailable-compiler: No such file or directory
+make: *** [Makefile:48: obj/add_repo.o] Error 127
++ pkgit --list
+pkgit
++ ls /work/retry/.local/bin
+ls: cannot access '/work/retry/.local/bin': No such file or directory
++ pkgit --install pkgit
+[pkgit] [INFO] pkgit is already installed.
++ echo retry=0
+retry=0
++ ls /work/retry/.local/bin
+ls: cannot access '/work/retry/.local/bin': No such file or directory
++ which cc
+/usr/bin/cc

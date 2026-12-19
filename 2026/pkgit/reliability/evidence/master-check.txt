@@ -1,0 +1,6 @@
++ /work/driver --check
++ tail -2
+
+Dependencies resolved! (this does nothing)
++ echo status=0
+status=0

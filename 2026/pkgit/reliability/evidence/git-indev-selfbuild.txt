@@ -1,0 +1,33 @@
++ cp pkgit /work/driver
++ make clean
+  CLEAN
++ timeout 15 /work/driver --build
++ echo status=0
+status=0
++ test -x ./pkgit
++ echo executable_check=1
+executable_check=1
++ make -j4
++ test -x ./pkgit
++ echo make_executable_check=0
+make_executable_check=0
++ make debug
+make: Nothing to be done for 'debug'.
++ readelf -d pkgit
++ grep libasan
++ echo asan_link_check=1
+asan_link_check=1
++ make clean
+  CLEAN
++ make -j4 debug
++ echo debug_status=0
+debug_status=0
++ tail -5 /tmp/debug
+  CC       obj/pkg.o
+  CC       obj/recipes.o
+  CC       obj/str.o
+  CC       obj/util.o
+  LINK     pkgit
++ readelf -d pkgit
++ grep libasan
+ 0x0000000000000001 (NEEDED)             Shared library: [libasan.so.8]

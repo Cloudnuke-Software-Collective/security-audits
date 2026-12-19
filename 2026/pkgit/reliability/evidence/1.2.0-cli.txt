@@ -1,0 +1,45 @@
+installing default config to /work/home/.config/pkgit ...
+default config installed
++ ./pkgit --version
+1.1.3
++ ./pkgit --install
+[pkgit] [ERROR] Not enough arguments! Try: `pkgit --install [url/pkg]`
++ echo status=0
+status=0
++ ./pkgit --versoin
++ echo status=0
+status=0
++ ./pkgit --search v
+1.1.3
++ echo status=0
+status=0
++ ./pkgit --search h
++ head -7
+      ,
+     / \
+_.--'   '--._
+`'--,   ,--'`  pkgit - package it!
+ _-  \ /  -_   1.1.3
+'-_   '   _-'
+   `'-.-'`
++ ./pkgit --help
++ tail -4
+
+modifier flags:
+  -q,  --quiet                # run without logging to terminal
+  -f,  --force                # force an operation like 'install'
++ ./pkgit --quiet --help
++ wc -l
+19
++ ./pkgit -h -q
++ wc -l
+24
++ make install 'PREFIX=~/.local'
+install -d ~/.local/bin
+install -m 755 pkgit ~/.local/bin/pkgit
+install -d ~/.local/share/man/man1
+install -m 644 docs/pkgit.1 ~/.local/share/man/man1/pkgit.1
++ ls /work/home/.local/bin
+pkgit
++ make test
+make: *** No rule to make target 'test'.  Stop.

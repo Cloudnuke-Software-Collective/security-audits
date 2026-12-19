@@ -1,0 +1,19 @@
++ /work/driver --check
++ echo status=0
+status=0
++ /work/driver --help
++ grep check
+  -c, --check                     # run package checks
++ /work/driver -h -q
++ wc -l
+24
++ /work/driver -q -h
++ wc -l
+19
++ /work/driver --search --quiet
++ echo status=0
+status=0
++ /work/driver --quiet --search
+[pkgit] [ERROR] Not enough arguments! Try: pkgit --search [pkg]
++ echo status=0
+status=0

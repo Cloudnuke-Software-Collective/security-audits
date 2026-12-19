@@ -1,0 +1,53 @@
+1000
+cc (GCC) 16.2.1 20261122
+2.1.1795877850
+  CC       obj/add_repo.o
+  CC       obj/build.o
+  CC       obj/check.o
+  CC       obj/debug.o
+  CC       obj/fetch.o
+  CC       obj/files.o
+  CC       obj/globs.o
+  CC       obj/help.o
+  CC       obj/is_updated.o
+  CC       obj/log.o
+  CC       obj/lua_globs.o
+  CC       obj/lua_vars.o
+  CC       obj/main.o
+  CC       obj/parse_args.o
+  CC       obj/pkg_create.o
+  CC       obj/pkg_exists.o
+  CC       obj/pkg_free.o
+  CC       obj/pkg_install.o
+  CC       obj/pkg_remove.o
+  CC       obj/pkg_update.o
+  CC       obj/search.o
+  CC       obj/str.o
+  LINK     pkgit
+installing default config to /work/home/.config/pkgit ...
+default config installed
+      ,
+     / \
+_.--'   '--._
+`'--,   ,--'`  pkgit - package it!
+ _-  \ /  -_   1.2.0
+'-_   '   _-'
+   `'-.-'`
+
+subcommand flags:
+  -a, --add       [url]           # add a repo
+  -b, --build     [path]          # build a package
+  -d, --declare                   # install all packages
+  -s, --search    [pkgs]          # find a package from your repos
+  -i, --install   [pkgs, urls]    # install a package/repo
+  -r, --remove    [pkgs]          # remove an installed package
+  -l, --list                      # list all installed packages
+  -u, --update                    # update all installed packages
+  -h, --help                      # display this help message
+  -v, --version                   # display version number
+  -c, --check                     # run package checks
+
+modifier flags:
+  -q, --quiet                     # add a repo
+  -f, --force                     # build a package
+status=0

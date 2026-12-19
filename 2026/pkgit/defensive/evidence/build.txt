@@ -1,0 +1,35 @@
+c251d37c98efba534766e914f7392cc7a0470351
+1000
+cc (GCC) 16.2.1 20261122
+2.1.1795877850
+  CC       obj/add_repo.o
+  CC       obj/build.o
+  CC       obj/check.o
+  CC       obj/debug.o
+  CC       obj/fetch.o
+  CC       obj/files.o
+  CC       obj/globs.o
+  CC       obj/help.o
+  CC       obj/is_updated.o
+  CC       obj/log.o
+  CC       obj/lua_globs.o
+  CC       obj/lua_vars.o
+  CC       obj/main.o
+  CC       obj/parse_args.o
+  CC       obj/pkg_create.o
+  CC       obj/pkg_exists.o
+  CC       obj/pkg_free.o
+  CC       obj/pkg_install.o
+  CC       obj/pkg_remove.o
+  CC       obj/pkg_update.o
+  CC       obj/search.o
+  CC       obj/str.o
+  LINK     pkgit
+installing default config to /work/home/.config/pkgit ...
+default config installed
+  INSTALL  /work/home/.local
+1.2.0
+All three byte comparisons passed
+755 1000 /work/home/.local/bin/pkgit
+644 1000 /work/home/.local/share/man/man1/pkgit.1
+644 1000 /work/home/.config/pkgit/init.lua

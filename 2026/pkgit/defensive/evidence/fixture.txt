@@ -1,0 +1,34 @@
++zsh:1> date -u
+Sat Dec 19 06:45:14 UTC 2026
++zsh:1> git -C pkgit archive c251d37
++zsh:1> tar -xC /tmp/archive
++zsh:1> diff -qr /tmp/archive /tmp/rebuild/src '--exclude=obj' '--exclude=pkgit'
++zsh:1> stat -c '%a %n' /tmp/lifecycle/tag-check/.local/bin/pkgit
+755 /tmp/lifecycle/tag-check/.local/bin/pkgit
++zsh:1> git -C /tmp/lifecycle/tag-check/.local/share/pkgit/pkgit/HEAD show HEAD:bldit.lua
++zsh:1> sed -n 21,35p
+bldit_version   = "1.2.0"
+package_version = "1.2.0"
+
+dependencies = {
+  luajit = {
+    url = "https://luajit.org/git/luajit.git",
+    version = "v2.1",
+    target = "default",
+  },
+  git = {
+    url = "https://github.com/git/git",
+    version = "HEAD",
+    target = "default",
+  },
+}
++zsh:1> grep -E 'fetching|git clone failed|installed pkgit' pkgit-review/follow-up/evidence/stale.txt
++zsh:1> head -6
++ grep -E 'fetching|failed|SUCCESS' /tmp/install
+[pkgit] fetching pkgit
+[pkgit] fetching git
+[pkgit] [ERROR] git clone failed
+[pkgit] fetching luajit.git
+[pkgit] [ERROR] git clone failed
+archive vs rebuild: diff exit 0
+archive vs retained source: diff exit 0
