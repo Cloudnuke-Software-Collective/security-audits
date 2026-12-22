@@ -1,0 +1,8 @@
+===== PK-C: forced install with an unusual URL ending =====
+pkgit -qfi https://example.invalid/user/repo/   files left under ~/.local: share/other-app/file 
+pkgit -qfi https://example.invalid/user/..      files left under ~/.local: 
+pkgit -qfi https://example.invalid/user/repo    files left under ~/.local: share/other-app/file share/pkgit/alpha/HEAD/file share/pkgit/beta/HEAD/file 
+(each run started with: share/other-app/file share/pkgit/alpha/HEAD/file share/pkgit/beta/HEAD/file)
+===== same URLs without the force flag =====
+pkgit -qi https://example.invalid/user/repo/    files left under ~/.local: share/other-app/file share/pkgit/alpha/HEAD/file share/pkgit/beta/HEAD/file 
+pkgit -qi https://example.invalid/user/..       files left under ~/.local: share/other-app/file share/pkgit/alpha/HEAD/file share/pkgit/beta/HEAD/file 

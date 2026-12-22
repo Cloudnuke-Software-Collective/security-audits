@@ -1,0 +1,37 @@
+===== PK-A: add_repo with a repository list larger than 8 KiB (sanitizer build) =====
+repos.lua size: 10200 bytes, 120 entries
+==76522==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7be8544f24a0 at pc 0x7fe856b7fd07 bp 0x7ffe20a21e70 sp 0x7ffe20a21618
+WRITE of size 86 at 0x7be8544f24a0 thread T0
+    #0 0x7fe856b7fd06 in strcat (/usr/lib/libasan.so.8+0x17fd06) (BuildId: ddc9db47e86ac7a1f19ddb08c14b5684f0414694)
+    #1 0x560baa3ccb5e in add_repo src/add_repo.c:39
+    #2 0x560baa3d1d30 in cmd_add src/parse_args.c:47
+    #3 0x560baa3d2fcc in flags_cmd src/parse_args.c:150
+Address 0x7be8544f24a0 is located in stack of thread T0 at offset 9376 in frame
+    #0 0x560baa3cc888 in add_repo src/add_repo.c:30
+===== PK-A: same thing on the normal build, counting ordinary 'pkgit --add' runs =====
+Aborted                    (core dumped) $P/pkgit-plain -q -a "https://example.invalid/some/longer/path/package-number-$n" > /dev/null 2> "$H/err"
+add number 78 exited with status 134; repos.lua is 8328 bytes
+*** stack smashing detected ***: terminated
+
+===== PK-B: text from the URL is written into repos.lua as Lua code =====
+repos.lua now contains:
+  repositories["pkg"]=nil;io.stderr:write("MARKER: code from repos.lua ran\n")--"] = { url = "https://example.invalid/pkg"]=nil;io.stderr:write("MARKER: code from repos.lua ran\n")--" }
+next unrelated command (pkgit --version):
+  MARKER: code from repos.lua ran
+  1.2.0
+===== PK-C: forced install of a URL that ends in a slash =====
+before: ./other-app/file ./pkgit/alpha/HEAD/file ./pkgit/beta/HEAD/file 
+after 'pkgit -q -i -f https://example.invalid/user/repo/': ./other-app/file ./pkgit/alpha/HEAD/file ./pkgit/beta/HEAD/file 
+after 'pkgit -q -i -f https://example.invalid/user/..': files left under ~/.local/share: share/other-app/file share/pkgit/alpha/HEAD/file 
+===== PK-D: HOME not set, run from a directory someone else prepared =====
+  MARKER: init.lua from the current directory ran
+  1.2.0
+===== PK-E: argument parsing under the sanitizer =====
+pkgit -r 'pkgit@1.2.0,default'           -> no sanitizer report
+pkgit -r 'pkgit,default@1.2.0'           -> no sanitizer report
+pkgit -r 'pkgit@'                        -> no sanitizer report
+pkgit -r 'pkgit,'                        -> no sanitizer report
+pkgit -r '@'                             -> no sanitizer report
+pkgit -r ','                             -> no sanitizer report
+pkgit -r 'nosuch@1,2'                    -> no sanitizer report
+pkgit -r 'https://example.invalid/x@v1,default' -> no sanitizer report

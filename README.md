@@ -8,7 +8,7 @@ Cloudnuke Software Collective publishes its audit reports and supporting evidenc
 
 19 December 2026 · [Revision c251d37](https://git.symlinx.net/pkgit/commit/?id=c251d37c98efba534766e914f7392cc7a0470351)
 
-[Defensive security audit](2026/pkgit/defensive/) · [Reliability audit](2026/pkgit/reliability/) · [Reports and test records](2026/pkgit/)
+[Security findings](2026/pkgit/security/) (22 December 2026) · [Defensive security audit](2026/pkgit/defensive/) · [Reliability audit](2026/pkgit/reliability/) · [Reports and test records](2026/pkgit/)
 
 ### [oxwc security audit](2026/oxwc/)
 

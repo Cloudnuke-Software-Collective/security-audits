@@ -1,0 +1,10 @@
+account 2 builds a package while /tmp/pkgit_build.log does not exist:
+    [pkgit] [WARNING] failed init.lua: 'repositories.demo.build'
+    [pkgit] [WARNING] failed bldit.lua
+  log file afterwards: owner uid=2 mode=644
+account 1 now builds its own package (the log file belongs to account 2):
+    [pkgit] [WARNING] failed init.lua: 'repositories.demo.build'
+    [pkgit] [WARNING] failed bldit.lua
+    sh: line 1: /tmp/pkgit_build.log: Permission denied
+    [pkgit] [WARNING] init.lua: 'build' failed: 256
+  account 1 can read account 2's build log: building demo
