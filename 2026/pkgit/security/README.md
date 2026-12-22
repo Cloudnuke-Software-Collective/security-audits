@@ -4,6 +4,13 @@ Cloudnuke Software Collective · Published 22 December 2026
 
 [Project](https://git.symlinx.net/pkgit/) · [Reviewed master revision](https://git.symlinx.net/pkgit/commit/?id=c251d37c98efba534766e914f7392cc7a0470351) · [Test records](evidence/)
 
+## Maintainer response
+
+The pkgit maintainer disputes that these are security issues and regards them as
+ordinary bugs. The test results below are unchanged, and each finding states how it is
+reached so readers can judge for themselves. As of 22 December 2026 pkgit master is still
+at the reviewed revision `c251d37`. Fixes will be noted here when they land.
+
 ## Scope and method
 
 pkgit master `c251d37`. The indev, rewrite and 1.2.0 revisions were not tested in this
